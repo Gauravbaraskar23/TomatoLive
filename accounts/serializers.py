@@ -7,9 +7,9 @@ class RegisterSerializer(serializers.Serializer):
     password = serializers.CharField(min_length=8, max_length=128, write_only=True)
     name = serializers.CharField(max_length=120)
     role = serializers.ChoiceField(choices=[Role.CUSTOMER, Role.RESTAURANT, Role.RIDER])
-    lat = serializers.FloatField(min_value=-90, max_val=90, required=False)
+    lat = serializers.FloatField(min_value=-90, max_value=90, required=False)
     lng = serializers.FloatField(min_value=-180, max_value=180, required=False)
-    capacity = serializers.IntegerField(min_value=1, max_value=10, default=2)
+    capacity = serializers.IntegerField(min_value=1, max_value=10,required=False, default=2)
     
 
 class LoginSerializer(serializers.Serializer):

@@ -4,6 +4,8 @@ import os, dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+from dotenv import load_dotenv
+load_dotenv(BASE_DIR / ".env")
 
 def env(name, default=None):
     return os.environ.get(name, default)
@@ -27,7 +29,7 @@ SECRET_KEY = env("SECRET_KEY", "dev-insecure-secret-change-me-0123456789")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env_bool("DEBUG", False)
 
-ALLOWED_HOSTS = env("ALLOWED_HOSTS", "*").split(",")
+ALLOWED_HOSTS = env("ALLOWED_HOSTS", "127.0.0.1, localhost").split(",")
 APPEND_SLASH = False
 
 
@@ -167,7 +169,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
-    "DEFAULT_THROTTLE_CLASSES": ["common.throttle.RedisRateThrottle"],
+    # "DEFAULT_THROTTLE_CLASSES": ["common.throttle.RedisRateThrottle"],
     "EXCEPTION_HANDLER": "common.errors.exception_handler",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "UNAUTHENTICATED_USER": None,
