@@ -6,7 +6,7 @@ from rest_framework.views import APIView
 from accounts.models import Role
 from common.auth import roles
 from common.errors import APIError, NotFound
-from tracking import service as tracking 
+# from tracking import service as tracking 
 
 from . import services
 from .models import Order
@@ -91,15 +91,15 @@ class OrderDetailView(APIView):
         return Response(order_to_dict(order, events=events, tracking=tracking.build_tracking(order)))
     
     
-class OrderStatusView(APIView):
-    @extend_schema(request=StatusChangeSerializer, responses={200: OpenApiTypes.OBJECT},
-                   summary="Change order status (state machine enforced)")
-    def post(self, request, order_id):
-        s = StatusChangeSerializer(data=request.data)
-        s.is_valid(raise_exception=True)
-        order = services.transition(order_id, s.validated_data["status"], request.user,
-                                    s.validated_data.get("reason", ""))
-        return Response(order_to_dict(order))
+# class OrderStatusView(APIView):
+#     @extend_schema(request=StatusChangeSerializer, responses={200: OpenApiTypes.OBJECT},
+#                    summary="Change order status (state machine enforced)")
+#     def post(self, request, order_id):
+#         s = StatusChangeSerializer(data=request.data)
+#         s.is_valid(raise_exception=True)
+#         order = services.transition(order_id, s.validated_data["status"], request.user,
+#                                     s.validated_data.get("reason", ""))
+#         return Response(order_to_dict(order))
     
     
     
