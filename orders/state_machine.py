@@ -13,7 +13,7 @@ from .models import OrderStatus as S
 
 TRANSITIONS = {
     S.PLACED: {S.ACCEPTED, S.CANCELLED},
-    S.ACCEPTED: {'S.READY', S.CANCELLED},
+    S.ACCEPTED: {S.READY, S.CANCELLED},
     S.READY: {S.PICKED_UP, S.CANCELLED},
     S.PICKED_UP: {S.DELIVERED},
     S.DELIVERED: set(),

@@ -68,7 +68,7 @@ def error_response(status, code, message, details=None, headers=None):
     resp = JsonResponse(error_body(code, message, details), status=status)
     for k, v in (headers or {}).items():
         resp[k] = v
-        return resp
+    return resp
     
 def _plain(detail):
     # Turn DRF's Error Detail structures into plain JSON-able data.
@@ -92,13 +92,13 @@ def exception_handler(exc, context):
     elif isinstance(exc, drf.PermissionDenied):
         status, code, message, details = 403, "FORBIDDEN", "You do not have permission to do this", None
     elif isinstance(exc, (drf.NotFound, Http404)):
-        status, code, message, details = 404, "NOT_FOUND", "Resource Not Found", None
+        status, code, message, details = 404, "NOT_FOUND", "Resource not found", None
     elif isinstance(exc, drf.MethodNotAllowed):
         status, code, message, details = 405, "METHOD_NOT_ALLOWED", str(exc.detail), None
     elif isinstance(exc, drf.ParseError):
-        status, code, message, details = 400, "INVALID_JSON", "Malformerd JSON Body", None
+        status, code, message, details = 400, "INVALID_JSON", "Malformerd JSON body", None
     elif isinstance(exc, drf.UnsupportedMediaType):
-        status, code, message, details = 415, "UNSUPPORTED_MEDIA_TYPE", "Send Application/JSON", None
+        status, code, message, details = 415, "UNSUPPORTED_MEDIA_TYPE", "Send application/json", None
     elif isinstance(exc, drf.Throttled):
         status, code, message, details = 429, "RATE_LIMITED", "Too many requests", None
         headers = {"Retry-After": str(int(exc.wait or 1))}

@@ -103,7 +103,8 @@ def transition(order_id, target, principal, reason=""):
         if not is_legal(order.status, target):
             raise Conflict(f"Cannot move order from {order.status} to {target}", code="ILLEGAL_TRANSITION",
                            details={"from": order.status, "to": target,
-                                    "allowed": sorted(x.value for x in TRANSITIONS[S(order.status)])})
+                                    "allowed": sorted(str(x) for x in TRANSITIONS[S(order.status)])})
+                                    # "allowed": sorted(x.value for x in TRANSITIONS[S(order.status)])})
         if target == S.CANCELLED and order.status not in CANCEL_FROM[role]:
             raise Conflict(f"A {role} cannot cancel an order that is {order.status}", code="CANCELLATION_NOT_ALLOWED")
         if target == S.ACCEPTED and order.payment_status != "PAID":

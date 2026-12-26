@@ -19,7 +19,7 @@ from django.conf import settings
 from common.geo import haversine_m
 from common.redis import get_redis
 
-GEO = "riders:ego"
+GEO = "riders:geo"
 SEEN = "riders:seen"
 
 
@@ -34,7 +34,7 @@ def rider_orders_key(rider_id):
 # Atomically drop every rider whose last ping is older than the cutoff from BOTH structures.
 # Doing it in Lua means a ping that lands mid-sweep can never be half-removed.
 _SWEEP_LUA = """
-local_ids = redis.call('ZRANGEBYSCORE', KEYS[2], '-inf', ARGV[1], 'LIMIT', 0, 2000)
+local ids = redis.call('ZRANGEBYSCORE', KEYS[2], '-inf', ARGV[1], 'LIMIT', 0, 2000)
 if #ids > 0 then
     redis.call('ZREM', KEYS[1], unpack(ids))
     redis.call('ZREM', KEYS[2], unpack(ids))

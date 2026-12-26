@@ -38,7 +38,7 @@ def decode_token(token):
             token, settings.JWT_SECRET, algorithms=["HS256"], options={"require": ["exp", "sub", "role"]}
         )
     except jwt.PyJWTError:
-        raise Unauthorized("Invalid or expired token", code="INVALID_TOEKEN")
+        raise Unauthorized("Invalid or expired token", code="INVALID_TOKEN")
     return Principal(id=claims["sub"], role=claims["role"]), claims
 
 

@@ -121,7 +121,7 @@ def order_to_dict(order, events=None, tracking=None):
     
     if order.status == OrderStatus.CANCELLED:
         data['cancelled_by'] = order.cancelled_by
-        data['cancel_reason'] = order.cancel_reanson
+        data['cancel_reason'] = order.cancel_reason
     if tracking is not None:
         data['tracking'] = tracking
     if events is not None:
