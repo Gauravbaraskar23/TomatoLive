@@ -41,8 +41,8 @@ docker compose up --build          # web on :8000, worker, Postgres, Redis
 python scripts/simulate.py --base-url http://localhost:8000 --riders 100 --orders 300 --duration 120
 ```
 Without Docker: start Postgres + Redis, `pip install -r requirements.txt`, set env from `.env.example`,
-`python manage.py migrate`, then `uvicorn tomato.asgi:application` and
-`celery -A tomato worker -B --pool=threads --concurrency=16`. (`scripts/dev_stack.sh` does this for a dev box.)
+`python manage.py migrate`, then `uvicorn tomatolive.asgi:application` and
+`celery -A tomatolive worker -B --pool=threads --concurrency=16`. (`scripts/dev_stack.sh` does this for a dev box.)
 Tests: `pytest` (needs Postgres and Redis; uses Redis db 15).
 
 Environment: `DATABASE_URL`, `REDIS_URL`, `SECRET_KEY`, `PAYMENT_WEBHOOK_SECRET` (**set to `whsec_aiopen_r2_test`**
