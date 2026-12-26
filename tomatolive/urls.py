@@ -17,7 +17,7 @@ urlpatterns = [
     path('api/auth/', include("accounts.urls")),
     path("api/", include("orders.urls")),
     # path("api/", include("dispatch.urls")),
-    # path("api/", include("payments.urls")),
+    path("api/", include("payments.urls")),
     # path("api/", include("support.urls")),
     # path("api/", include("evalhoooks.urls")),
     # path("api/", include("ops.urls")),

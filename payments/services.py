@@ -108,8 +108,10 @@ def process_event(event_id, etype, data):
             OrderEvent.objects.create(order=order, type="REFUND_REQUIRED", actor_role="system", meta={"event": event_id})
             return {"status": "refund_required", "processed": True}
         
-        order.objects.filter(pk=order.pk, payment_status=PaymentStatus.PAID, paid_at=timezone.now())
-        OrderEvent.object.create(order=order, type="PAYMENT_SUCCEEDED", actor_role="system",
+        Order.objects.filter(pk=order.pk, payment_status=PaymentStatus.UNPAID).update(
+            payment_status=PaymentStatus.PAID, paid_at=timezone.now()
+        )
+        OrderEvent.objects.create(order=order, type="PAYMENT_SUCCEEDED", actor_role="system",
                                  meta={"event": event_id, "amount": str(amount)})
         oid = str(order.id)
         # transaction.on_commit(lambda: tracking.publish(oid, "payment", {"order_id": oid, "payment_status": "PAID"}))
