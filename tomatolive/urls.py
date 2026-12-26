@@ -16,9 +16,9 @@ urlpatterns = [
     path("docs", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path('api/auth/', include("accounts.urls")),
     path("api/", include("orders.urls")),
-    # path("api/", include("dispatch.urls")),
+    path("api/", include("dispatch.urls")),
     path("api/", include("payments.urls")),
-    # path("api/", include("support.urls")),
-    # path("api/", include("evalhoooks.urls")),
-    # path("api/", include("ops.urls")),
+    path("api/", include("support.urls")),
+    path("api/", include("evalhooks.urls")),
+    path("api/", include("ops.urls")),
 ]

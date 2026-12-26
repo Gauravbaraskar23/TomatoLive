@@ -31,7 +31,7 @@ class RedisRateThrottle(BaseThrottle):
             pipe.incr(key)
             pipe.expire(key, 70)
             count, _ = pipe.execute()
-        except redis.RadisError:
+        except redis.RedisError:
             log.warning("rate limiter unavailable, falling open")
             return True
         if count > limit:
@@ -41,4 +41,6 @@ class RedisRateThrottle(BaseThrottle):
     
     def wait(self):
         return self._wait
+    
+    
     
